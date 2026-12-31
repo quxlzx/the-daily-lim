@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>News — Laynce Lim</title>
+<meta name="description" content="Laynce's personal daily newspaper: world news, AI industry, and local-model intelligence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 41 41'%3E%3Cpath fill='%232056ed' d='M0 0h12v30h29v11H0zM17 0h12v14h12v11H17z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/news.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="mh-top">
+    <a class="home" href="https://quxlzx.github.io/">← Portfolio</a>
+    <div class="mh-tools">
+      <input id="search" type="search" placeholder="Search all articles…" aria-label="Search articles">
+      <button id="theme" class="tool" aria-label="Toggle light/dark">◐</button>
+      <button id="bookmarks-btn" class="tool" aria-label="Show bookmarks">★ <span id="bm-count">0</span></button>
+    </div>
+  </div>
+  <h1 class="paper">THE DAILY LIM</h1>
+  <p class="dateline" id="dateline">loading…</p>
+  <nav class="tabs" id="tabs" aria-label="News categories">
+    <button class="tab active" data-section="daily">Daily News</button>
+    <button class="tab" data-section="ai">AI News</button>
+    <button class="tab" data-section="local">Local Model News</button>
+  </nav>
+</header>
+
+<div class="briefing" id="briefing" hidden>
+  <span class="bf-label">Morning briefing</span>
+  <ul id="briefing-list"></ul>
+</div>
+
+<main>
+  <aside class="rail" id="rail">
+    <section>
+      <h2 class="rail-h">Trending</h2>
+      <div class="chips" id="trending"></div>
+    </section>
+    <section>
+      <h2 class="rail-h">Filter</h2>
+      <select id="f-tag" aria-label="Filter by topic"><option value="">All topics</option></select>
+      <select id="f-src" aria-label="Filter by publisher"><option value="">All publishers</option></select>
+      <select id="f-date" aria-label="Archive date"><option value="">Latest edition</option></select>
+    </section>
+    <section>
+      <h2 class="rail-h">Most significant</h2>
+      <ol id="top-list" class="top"></ol>
+    </section>
+  </aside>
+
+  <article class="content" id="content">
+    <section class="featured" id="featured" hidden></section>
+    <section class="grid" id="grid"></section>
+  </article>
+</main>
+
+<footer class="foot">
+  <span id="updated">…</span> · refreshed automatically every 6 hours · sources are linked; community reports are unconfirmed until verified
+</footer>
+
+<div class="story-overlay" id="overlay" hidden>
+  <div class="story" role="dialog" aria-modal="true">
+    <button id="story-close" aria-label="Close story">✕</button>
+    <div id="story-body"></div>
+  </div>
+</div>
+
+<script src="assets/news.js"></script>
+</body>
+</html>

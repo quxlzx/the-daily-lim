@@ -1,0 +1,56 @@
+name: refresh-and-deploy
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["index.html", "assets/**", "scripts/**"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: refresh-deploy
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect news
+        run: python scripts/collect_news.py
+        env:
+          # Optional LLM-enhanced summaries; extractive fallback if unset.
+          NEWS_LLM_API_KEY: ${{ secrets.NEWS_LLM_API_KEY }}
+          NEWS_LLM_BASE: ${{ vars.NEWS_LLM_BASE }}
+          NEWS_LLM_MODEL: ${{ vars.NEWS_LLM_MODEL }}
+      - name: Commit data
+        run: |
+          git config user.name "news-bot"
+          git config user.email "news-bot@users.noreply.github.com"
+          if [ -n "$(git status --porcelain data)" ]; then
+            git add data
+            git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main
+            git push
+          else
+            echo "no data changes"
+          fi
+  deploy:
+    needs: collect
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - id: deployment
+        uses: actions/deploy-pages@v4
